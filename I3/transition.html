@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>实验跳转</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('assets/moon_bg.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: "微软雅黑", sans-serif;
+    }
+
+    .transition-box {
+      background-color: rgba(0, 16, 48, 0.85);
+      color: white;
+      font-size: 28px;
+      padding: 40px 60px;
+      border-radius: 8px;
+      border: 2px solid #3c5a9e;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="transition-box">任务1结束，进入任务2</div>
+
+  <script src="js/task-stage.js"></script>
+  <script src="js/logger.js"></script>
+  <script>
+    advanceToTask2(); 
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 5000);
+  </script>
+  
+</body>
+</html>

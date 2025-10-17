@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>主页</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="description">
+      在A平原发现大量可作为普通建筑材料的月壤，当前日照、通讯条件良好。<br>
+      需要通过人工遥控的方式进行采样和分析，按照标准模式进行足量的采集和密封。<br>
+      随后经由运输车将月壤运回，低速避开潜在风险，基于最新的驱动将完整数据传回地球。
+    </div>
+
+    <div class="footer">
+      <button class="nav-btn active" onclick="goTo('index')">主页</button>
+      <button class="nav-btn" onclick="goTo('采样系统')">采样系统</button>     
+      <button class="nav-btn" onclick="goTo('运输系统')">运输系统</button>
+      <button class="nav-btn">XX系统</button>
+      <button class="nav-btn">XX系统</button>
+    </div>
+  </div>
+
+  <script src="js/task-stage.js"></script>
+  <script src="js/logger.js"></script> 
+  <script>
+    initTask();
+
+    if (getCurrentTask() === '2') {
+      const descriptionBox = document.querySelector('.description');
+      if (descriptionBox) {
+        descriptionBox.innerHTML = `
+          月夜降临，检测到带有辐射的陨石坠落月面，对常规信道造成了严重干扰。<br />
+          需要采集微量易碎陨石，避免细菌污染，在进入极寒环境前快速完成，<br />
+          并派出运输车进行紧急接应。
+        `;
+      }
+    }
+
+    if (getCurrentTask() === '2') {
+      const container = document.querySelector('.container');
+      if (container) {
+        container.style.backgroundImage = "url('assets/moonnight_bg.png')";
+      }
+    }
+    
+  </script>
+
+  <script>
+    function goTo(target) {
+      window.location.href = target + '.html'; 
+    }
+
+  </script>
+</body>
+</html>

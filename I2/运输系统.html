@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>运输系统</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <div class="description">
+      在A平原发现大量可作为普通建筑材料的月壤，当前日照、通讯条件良好。<br>
+      需要通过人工遥控的方式进行采样和分析，按照标准模式进行足量的采集和密封。<br>
+      随后经由运输车将月壤运回，低速避开潜在风险，基于最新的驱动将完整数据传回地球。
+    </div>
+    
+    <div class="main-layout">
+      <!-- 左栏 -->
+      <div class="left-panel">
+        <div class="panel">
+          
+          <div class="panel-title" onclick="togglePanel(this)">任务规划</div>
+          <div class="panel-content">
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">时间窗口</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">月昼期</span>
+                      <input type="radio" name="time-window" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">月夜期</span>
+                      <input type="radio" name="time-window" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">晨昏线</span>
+                      <input type="radio" name="time-window" />
+                      <span class="radio-circle"></span>
+                  </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">任务类别</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">常规运输</span>
+                      <input type="radio" name="task-type" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">工程部署</span>
+                      <input type="radio" name="task-type" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">紧急任务</span>
+                      <input type="radio" name="task-type" />
+                      <span class="radio-circle"></span>
+                  </label>        
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-title" onclick="togglePanel(this)">导航控制</div>
+          <div class="panel-content">
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">运输速度</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">低速</span>
+                      <input type="radio" name="transport-speed" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">中速</span>
+                      <input type="radio" name="transport-speed" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">高速</span>
+                      <input type="radio" name="transport-speed" />
+                      <span class="radio-circle"></span>
+                  </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">路径选择</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">最短路径</span>
+                      <input type="radio" name="route-selection" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn"> 
+                      <span class="label-text">保守绕行</span>
+                      <input type="radio" name="route-selection" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">停止等待</span>
+                      <input type="radio" name="route-selection" />
+                      <span class="radio-circle"></span>
+                  </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">地形响应</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">平地模式</span>
+                      <input type="radio" name="terrain-response" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">陨石坑模式</span>
+                      <input type="radio" name="terrain-response" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">山脉模式</span>
+                      <input type="radio" name="terrain-response" />
+                      <span class="radio-circle"></span>
+                  </label>        
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-padding"></div>
+      </div>
+
+      <!-- 中栏 -->
+      <div class="center-panel">
+
+        <div class="center-actions-wrapper">
+          <div class="center-actions">
+            <button class="main-action blue">预设配置</button>
+            <button class="main-action deepblue">确认配置</button>
+            <button class="main-action red">清空配置</button>
+            <button class="main-action yellow" onclick="goToNextPage('运输系统.html')">结束实验</button>
+          </div>
+        </div>
+
+        <div id="preset-modal" class="preset-modal hidden">
+          <div class="preset-options">
+            <button class="preset-btn daily" onclick="applyPreset('daily')">日常任务配置</button>
+            <button class="preset-btn emergency" onclick="applyPreset('emergency')">紧急任务配置</button>
+          </div>
+        </div>
+
+        <div id="confirm-toast" class="toast hidden" onclick="hideConfirmToast()">
+          已确认并下发配置，开始运行
+        </div>
+
+        <div id="clear-toast" class="toast hidden" onclick="hideClearToast()">
+          已全部清空，请重新配置
+        </div>
+
+        <div class="bottom-panel">
+          <div class="panel">
+            <div class="panel-title centered" onclick="togglePanel(this)">车型选择</div>
+            <div class="panel-content">
+              <div class="tool-row">
+                <div class="tool-column sub-panel collapsed">
+                  <div class="sub-title" onclick="toggleSubPanel(this)">物料运输车</div>
+                  <div class="option-group">
+                    <label class="option-btn">
+                      <span class="label-text">电子器件容器</span>
+                      <input type="radio" name="transport-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">泥沙土壤容器</span>
+                      <input type="radio" name="transport-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">危险块状容器</span>
+                      <input type="radio" name="transport-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="tool-column sub-panel collapsed">
+                  <div class="sub-title" onclick="toggleSubPanel(this)">工程部署车</div>
+                  <div class="option-group">
+                    <label class="option-btn">
+                      <span class="label-text">太阳能板夹具</span>
+                      <input type="radio" name="deployment-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">大型起重工具</span>
+                      <input type="radio" name="deployment-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">土方建造工具</span>
+                      <input type="radio" name="deployment-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="tool-column sub-panel collapsed">
+                  <div class="sub-title" onclick="toggleSubPanel(this)">载人救援车</div>
+                  <div class="option-group">
+                    <label class="option-btn">
+                      <span class="label-text">单人救援舱</span>
+                      <input type="radio" name="rescue-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">双人医疗舱</span>
+                      <input type="radio" name="rescue-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">四人运输舱</span>
+                      <input type="radio" name="rescue-vehicle" />
+                      <span class="radio-circle"></span>
+                    </label>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 右栏 -->
+      <div class="right-panel">
+        <div class="panel">
+
+          <div class="panel-title" onclick="togglePanel(this)">通信系统</div>
+          <div class="panel-content">
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">信道选择</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">月面直连</span>
+                        <input type="radio" name="channel-selection" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">地月通讯</span>
+                        <input type="radio" name="channel-selection" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">紧急频段</span>
+                        <input type="radio" name="channel-selection" />
+                        <span class="radio-circle"></span>
+                      </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">传输模式</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">高质无损</span>
+                        <input type="radio" name="trans-mode" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">均衡模式</span>
+                        <input type="radio" name="trans-mode" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">极限压缩</span>
+                        <input type="radio" name="trans-mode" />
+                        <span class="radio-circle"></span>
+                      </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">驱动更新</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">完整下载</span>
+                        <input type="radio" name="update-driver" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">跳过更新</span>
+                        <input type="radio" name="update-driver" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">回滚版本</span>
+                        <input type="radio" name="update-driver" />
+                        <span class="radio-circle"></span>
+                      </label>       
+                  </div>
+            </div>
+          </div>
+
+          <div class="panel-title" onclick="togglePanel(this)">能源管理</div>
+          <div class="panel-content">
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">供电模式</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">太阳能板</span>
+                        <input type="radio" name="power-mode" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">备用电池</span>
+                        <input type="radio" name="power-mode" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">电缆充电</span>
+                        <input type="radio" name="power-mode" />
+                        <span class="radio-circle"></span>
+                      </label>        </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">供电策略</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">全功率运行</span>
+                        <input type="radio" name="power-strategy" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">标准模式</span>
+                        <input type="radio" name="power-strategy" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">节能模式</span>
+                        <input type="radio" name="power-strategy" />
+                        <span class="radio-circle"></span>
+                      </label>
+                  </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-padding"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="nav-btn" onclick="goTo('index')">主页</button>
+      <button class="nav-btn" onclick="goTo('采样系统')">采样系统</button>
+      <button class="nav-btn active">运输系统</button>
+      <button class="nav-btn">XX系统</button>
+      <button class="nav-btn">XX系统</button>
+    </div>
+  </div>
+
+  <script src="js/task-stage.js"></script>
+  <script src="js/logger.js"></script>
+  <script>
+    initTask(); 
+
+    const task = getCurrentTask();
+    if (task === '2' && !localStorage.getItem('radio_cleared_for_task2')) {
+      clearRadioSelections();
+      localStorage.setItem('radio_cleared_for_task2', 'true');  // 加入标记，在进入任务2时首次清除
+    }
+
+    if (getCurrentTask() === '2') {
+      const descriptionBox = document.querySelector('.description');
+      if (descriptionBox) {
+        descriptionBox.innerHTML = `
+          月夜降临，检测到带有辐射的陨石坠落月面，对常规信道造成了严重干扰。<br />
+          需要采集微量易碎陨石，避免细菌污染，在进入极寒环境前快速完成，<br />
+          并派出运输车进行紧急接应。
+        `;
+      }
+    }
+
+    if (getCurrentTask() === '2') {
+      const container = document.querySelector('.container');
+      if (container) {
+        container.style.backgroundImage = "url('assets/moonnight_bg.png')";
+      }
+    }
+    
+  </script>
+  
+  <script>
+    // 页面跳转
+    function goTo(target) {
+      window.location.href = target + '.html';
+    }
+
+    // 下拉框展开
+    function togglePanel(el) {
+      el.classList.toggle('expanded');
+    }
+
+    function toggleSubPanel(titleElement) {
+      const subPanel = titleElement.parentElement;
+      subPanel.classList.toggle('collapsed');
+    }
+
+    // 预设配置
+    document.querySelector('.main-action.blue').addEventListener('click', () => {
+    document.getElementById('preset-modal').classList.remove('hidden');
+    });
+
+    function applyPreset(type) {
+      if (type === 'daily') {
+        // 日常配置
+        selectRadio('time-window', 0);        // 月昼期
+        selectRadio('task-type', 0);          // 常规运输
+        selectRadio('transport-speed', 1);    // 中速
+        selectRadio('route-selection', 1);    // 保守绕行
+        selectRadio('terrain-response', 0);   // 平地模式
+        selectRadio('channel-selection', 0);  // 月面直连
+        selectRadio('trans-mode', 0)          // 高质无损
+        selectRadio('update-driver', 0)       // 完整更新
+        selectRadio('power-mode', 0)          // 太阳能板
+        selectRadio('power-strategy', 1)      // 标准模式
+        
+        // 紧急配置
+      } else if (type === 'emergency') {
+        selectRadio('time-window', 1);        // 月夜期
+        selectRadio('task-type', 2);          // 紧急任务
+        selectRadio('transport-speed', 2);    // 高速
+        selectRadio('route-selection', 0);    // 最短路径
+        selectRadio('terrain-response', 2);   // 山脉模式
+        selectRadio('channel-selection', 2);  // 紧急频段
+        selectRadio('trans-mode', 2)          // 极限压缩
+        selectRadio('update-driver', 1)       // 跳过更新
+        selectRadio('power-mode', 1)          // 备用电池
+        selectRadio('power-strategy', 0)      // 全功率运行
+      }
+
+      // 展开所有 panel-content
+      document.querySelectorAll('.panel-title').forEach(title => {
+        title.classList.add('expanded');  // 如果你用 expanded 样式控制
+        const next = title.nextElementSibling;
+        if (next && next.classList.contains('panel-content')) {
+          next.style.display = 'block';
+        }
+      });
+
+      document.querySelectorAll('.sub-panel').forEach(panel => {
+        panel.classList.remove('collapsed');
+      });
+
+      document.getElementById('preset-modal').classList.add('hidden');
+    }
+
+    function selectRadio(name, index) {
+      const radios = document.querySelectorAll(`input[name="${name}"]`);
+      if (radios[index]) {
+        radios.forEach(r => r.closest('.option-btn')?.classList.remove('selected'));  
+        radios[index].checked = true;
+        radios[index].closest('.option-btn')?.classList.add('selected');
+
+        const label = radios[index].closest('label');
+        const labelText = label?.querySelector('.label-text')?.textContent;
+        if (labelText) {
+          localStorage.setItem(`radio_${name}`, labelText);
+        }
+      }
+    }
+
+    // radio保存至localStorage
+    function saveAllRadioSelections() {
+      const radios = document.querySelectorAll('input[type="radio"]');
+      radios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (radio.checked) {
+            localStorage.setItem(`radio_${radio.name}`, radio.nextElementSibling?.textContent || radio.value);
+          }
+        });
+      });
+    }
+
+    function restoreAllRadioSelections() {
+      const radios = document.querySelectorAll('input[type="radio"]');
+      radios.forEach(radio => {
+        const savedValue = localStorage.getItem(`radio_${radio.name}`);
+        if (savedValue) {
+          const label = radio.closest('label');
+          const labelText = label?.querySelector('.label-text')?.textContent;
+          if (labelText === savedValue) {
+            radio.checked = true;
+            label.classList.add('selected');
+          }
+        }
+      });
+    }
+
+    // 选项取消选中
+    window.addEventListener('DOMContentLoaded', () => {
+      const radioGroups = {};
+
+      document.querySelectorAll('.option-group input[type="radio"]').forEach(radio => {
+        const name = radio.name;
+
+        if (!radioGroups[name]) {
+          radioGroups[name] = null;
+        }
+
+        radio.addEventListener('click', function () {
+          const current = radioGroups[name];
+
+          if (this === current) {
+            this.checked = false;
+            radioGroups[name] = null;
+            this.closest('.option-btn')?.classList.remove('selected');
+            localStorage.removeItem(`radio_${this.name}`);
+          } else {
+            document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+              r.closest('.option-btn')?.classList.remove('selected');
+            });
+
+            this.checked = true;
+            radioGroups[name] = this;
+            this.closest('.option-btn')?.classList.add('selected');
+
+            const label = this.closest('label');
+            const labelText = label?.querySelector('.label-text')?.textContent;
+            if (labelText) {
+              localStorage.setItem(`radio_${this.name}`, labelText);
+            }
+          }
+        });
+      });
+
+      restoreAllRadioSelections();
+    });
+
+    // 弹窗管理
+    function hideAllToasts() {
+      document.querySelectorAll('.toast').forEach(toast => {
+        toast.classList.remove('show');
+        toast.classList.add('hidden');
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      const isToast = e.target.closest('.toast');
+      const isMainButton = e.target.closest('.main-action');
+      if (!isToast && !isMainButton) {
+        hideAllToasts();
+      }
+    });
+
+    document.querySelector('.main-action.deepblue').addEventListener('click', function (e) {
+      e.stopPropagation();           
+      hideAllToasts();              
+
+      const toast = document.getElementById('confirm-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('show'), 10);
+    });
+
+    document.querySelector('.main-action.red').addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.checked = false;
+      });
+
+      hideAllToasts();
+
+      const toast = document.getElementById('clear-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('show'), 10);
+    });
+
+    document.querySelectorAll('.toast').forEach(toast => {
+      toast.addEventListener('click', hideAllToasts);
+    });
+
+  </script>
+</body>
+</html>

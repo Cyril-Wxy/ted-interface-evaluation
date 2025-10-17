@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>采样系统</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <div class="description">
+      在A平原发现大量可作为普通建筑材料的月壤，当前日照、通讯条件良好。<br />
+      需要通过人工遥控的方式进行采样和分析，按照标准模式进行足量的采集和密封。<br />
+      随后经由运输车将月壤运回，低速避开潜在风险，基于最新的驱动将完整数据传回地球。
+    </div>
+
+    <div class="main-layout">
+      <!-- 左栏 -->
+      <div class="left-panel">
+        <div class="panel">
+          
+          <div class="panel-title" onclick="togglePanel(this)">采样策略</div>
+          <div class="panel-content">
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">采样点选择</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">平坦区域采样</span>
+                      <input type="radio" name="sampling-location" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">岩石密集区采样</span>
+                      <input type="radio" name="sampling-location" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">陨石坑边缘采样</span>
+                      <input type="radio" name="sampling-location" />
+                      <span class="radio-circle"></span>
+                  </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">采样类型</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">土壤样本采集</span>
+                      <input type="radio" name="sampling-type" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">岩石样本采集</span>
+                      <input type="radio" name="sampling-type" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">陨石坑边缘采样</span>
+                      <input type="radio" name="sampling-type" />
+                      <span class="radio-circle"></span>
+                  </label>        
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-title" onclick="togglePanel(this)">采样配置</div>
+          <div class="panel-content">
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">机械臂操作</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">快速采样模式</span>
+                      <input type="radio" name="arm-mode" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">半自动模式</span>
+                      <input type="radio" name="arm-mode" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">手动操作模式</span>
+                      <input type="radio" name="arm-mode" />
+                      <span class="radio-circle"></span>
+                  </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">采样力度</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">轻柔</span>
+                      <input type="radio" name="sampling-force" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn"> 
+                      <span class="label-text">标准</span>
+                      <input type="radio" name="sampling-force" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">强力</span>
+                      <input type="radio" name="sampling-force" />
+                      <span class="radio-circle"></span>
+                  </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">采样量</div>
+              <div class="option-group">
+                  <label class="option-btn">
+                      <span class="label-text">≤100g</span>
+                      <input type="radio" name="sampling-volume" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">500g</span>
+                      <input type="radio" name="sampling-volume" />
+                      <span class="radio-circle"></span>
+                  </label>
+                  <label class="option-btn">
+                      <span class="label-text">≥1kg</span>
+                      <input type="radio" name="sampling-volume" />
+                      <span class="radio-circle"></span>
+                  </label>        
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-padding"></div>
+      </div>
+
+      <!-- 中栏 -->
+      <div class="center-panel">
+
+        <div class="center-actions-wrapper">
+          <div class="center-actions">
+            <button class="main-action blue">预设配置</button>
+            <button class="main-action deepblue">确认配置</button>
+            <button class="main-action red">清空配置</button>
+            <button class="main-action yellow" onclick="goToNextPage('采样系统.html')">结束实验</button>
+          </div>
+        </div>
+
+        <div id="preset-modal" class="preset-modal hidden">
+          <div class="preset-options">
+            <button class="preset-btn daily" onclick="applyPreset('daily')">日常任务配置</button>
+            <button class="preset-btn emergency" onclick="applyPreset('emergency')">紧急任务配置</button>
+          </div>
+        </div>
+
+        <div id="confirm-toast" class="toast hidden" onclick="hideConfirmToast()">
+          已确认并下发配置，开始运行
+        </div>
+
+        <div id="clear-toast" class="toast hidden" onclick="hideClearToast()">
+          已全部清空，请重新配置
+        </div>
+
+        <div class="bottom-panel">
+          <div class="panel">
+            <div class="panel-title centered" onclick="togglePanel(this)">工具选择区</div>
+            <div class="panel-content">
+              <div class="tool-row">
+                <div class="tool-column sub-panel collapsed">
+                  <div class="sub-title" onclick="toggleSubPanel(this)">表层抓取工具</div>
+                  <div class="option-group">
+                    <label class="option-btn">
+                      <span class="label-text">精准夹持爪</span>
+                      <input type="radio" name="grab-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">月尘吸附盘</span>
+                      <input type="radio" name="grab-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">抓取式扳手</span>
+                      <input type="radio" name="grab-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="tool-column sub-panel collapsed">
+                  <div class="sub-title" onclick="toggleSubPanel(this)">月壤挖掘工具</div>
+                  <div class="option-group">
+                    <label class="option-btn">
+                      <span class="label-text">小型泥沙铲</span>
+                      <input type="radio" name="dig-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">砾石锯齿铲</span>
+                      <input type="radio" name="dig-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">大型月壤铲</span>
+                      <input type="radio" name="dig-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="tool-column sub-panel collapsed">
+                  <div class="sub-title" onclick="toggleSubPanel(this)">深层钻取工具</div>
+                  <div class="option-group">
+                    <label class="option-btn">
+                      <span class="label-text">破壁钻</span>
+                      <input type="radio" name="drill-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">螺旋钻</span>
+                      <input type="radio" name="drill-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                    <label class="option-btn">
+                      <span class="label-text">取芯钻</span>
+                      <input type="radio" name="drill-tool" />
+                      <span class="radio-circle"></span>
+                    </label>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 右栏 -->
+      <div class="right-panel">
+        <div class="panel">
+
+          <div class="panel-title" onclick="togglePanel(this)">样本封装</div>
+          <div class="panel-content">
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">储存容器</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">密封容器</span>
+                        <input type="radio" name="container" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">冷冻容器</span>
+                        <input type="radio" name="container" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">防辐射箱</span>
+                        <input type="radio" name="container" />
+                        <span class="radio-circle"></span>
+                      </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">污染防护</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">默认常规模式</span>
+                        <input type="radio" name="pollute-protect" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">无菌防护模式</span>
+                        <input type="radio" name="pollute-protect" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">关闭防护系统</span>
+                        <input type="radio" name="pollute-protect" />
+                        <span class="radio-circle"></span>
+                      </label>
+              </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">采样验证</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">快速扫描</span>
+                        <input type="radio" name="sample-validation" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">深度扫描</span>
+                        <input type="radio" name="sample-validation" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">人工分析</span>
+                        <input type="radio" name="sample-validation" />
+                        <span class="radio-circle"></span>
+                      </label>       
+                  </div>
+            </div>
+          </div>
+
+          <div class="panel-title" onclick="togglePanel(this)">过程控制</div>
+          <div class="panel-content">
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">电源管理</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">节能</span>
+                        <input type="radio" name="power" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">平衡</span>
+                        <input type="radio" name="power" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">高性能</span>
+                        <input type="radio" name="power" />
+                        <span class="radio-circle"></span>
+                      </label>        </div>
+            </div>
+            <div class="sub-panel collapsed">
+              <div class="sub-title" onclick="toggleSubPanel(this)">主机温度</div>
+              <div class="option-group">
+                      <label class="option-btn">
+                        <span class="label-text">默认状态</span>
+                        <input type="radio" name="core-temperature" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">过热保护</span>
+                        <input type="radio" name="core-temperature" />
+                        <span class="radio-circle"></span>
+                      </label>
+                      <label class="option-btn">
+                        <span class="label-text">过冷保护</span>
+                        <input type="radio" name="core-temperature" />
+                        <span class="radio-circle"></span>
+                      </label>
+                  </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-padding"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="nav-btn" onclick="goTo('index')">主页</button>
+      <button class="nav-btn active">采样系统</button>
+      <button class="nav-btn" onclick="goTo('运输系统')">运输系统</button>
+      <button class="nav-btn">XX系统</button>
+      <button class="nav-btn">XX系统</button>
+    </div>
+  </div>
+
+  <script src="js/task-stage.js"></script>
+  <script src="js/logger.js"></script>
+  <script>
+    initTask();
+
+    const task = getCurrentTask();
+    if (task === '2' && !localStorage.getItem('radio_cleared_for_task2')) {
+      clearRadioSelections();
+      localStorage.setItem('radio_cleared_for_task2', 'true');  // 加入标记，在进入任务2时首次清除
+    }
+    
+    if (getCurrentTask() === '2') {
+      const descriptionBox = document.querySelector('.description');
+      if (descriptionBox) {
+        descriptionBox.innerHTML = `
+          月夜降临，检测到带有辐射的陨石坠落月面，对常规信道造成了严重干扰。<br />
+          需要采集微量易碎陨石，避免细菌污染，在进入极寒环境前快速完成，<br />
+          并派出运输车进行紧急接应。
+        `;
+      }
+    }
+
+    if (getCurrentTask() === '2') {
+      const container = document.querySelector('.container');
+      if (container) {
+        container.style.backgroundImage = "url('assets/moonnight_bg.png')";
+      }
+    }
+  </script>
+  
+  <script>
+    // 页面跳转
+    function goTo(target) {
+      window.location.href = target + '.html';
+    }
+
+    // 下拉框展开
+    function togglePanel(el) {
+      el.classList.toggle('expanded');
+    }
+
+    function toggleSubPanel(titleElement) {
+      const subPanel = titleElement.parentElement;
+      subPanel.classList.toggle('collapsed');
+    }
+
+    // 预设配置
+    document.querySelector('.main-action.blue').addEventListener('click', () => {
+    document.getElementById('preset-modal').classList.remove('hidden');
+    });
+
+    function applyPreset(type) {
+      if (type === 'daily') {
+        // 日常配置
+        selectRadio('sampling-location', 0);  // 平坦区域采样
+        selectRadio('sampling-type', 0);      // 土壤样本采集
+        selectRadio('arm-mode', 0);           // 快速采样模式
+        selectRadio('sampling-force', 1);     // 标准
+        selectRadio('sampling-volume', 1);    // 500g
+        selectRadio('container', 0);          // 密封容器
+        selectRadio('pollute-protect', 0)     // 默认常规模式
+        selectRadio('sample-validation', 1)   // 深度扫描
+        selectRadio('power', 1)               // 平衡
+        selectRadio('core-temperature', 0)    // 默认状态
+        
+        // 紧急配置
+      } else if (type === 'emergency') {
+        selectRadio('sampling-location', 1);  // 岩石密集区采样
+        selectRadio('sampling-type', 1);      // 岩石样本采集
+        selectRadio('arm-mode', 0);           // 快速采样模式
+        selectRadio('sampling-force', 2);     // 强力
+        selectRadio('sampling-volume', 0);    // <=100g
+        selectRadio('container', 0);          // 密封容器
+        selectRadio('pollute-protect', 1)     // 无菌防护模式
+        selectRadio('sample-validation', 0)   // 快速扫描
+        selectRadio('power', 2)               // 高性能
+        selectRadio('core-temperature', 1)    // 过热保护
+      }
+    
+      // 展开所有 panel-content
+      document.querySelectorAll('.panel-title').forEach(title => {
+        title.classList.add('expanded');  // 如果你用 expanded 样式控制
+        const next = title.nextElementSibling;
+        if (next && next.classList.contains('panel-content')) {
+          next.style.display = 'block';
+        }
+      });
+
+      document.querySelectorAll('.sub-panel').forEach(panel => {
+        panel.classList.remove('collapsed');
+      });
+
+      document.getElementById('preset-modal').classList.add('hidden');
+    }
+
+    function selectRadio(name, index) {
+      const radios = document.querySelectorAll(`input[name="${name}"]`);
+      if (radios[index]) {
+        radios.forEach(r => r.closest('.option-btn')?.classList.remove('selected'));  
+        radios[index].checked = true;
+        radios[index].closest('.option-btn')?.classList.add('selected');
+
+        const label = radios[index].closest('label');
+        const labelText = label?.querySelector('.label-text')?.textContent;
+        if (labelText) {
+          localStorage.setItem(`radio_${name}`, labelText);
+        }
+      }
+    }
+
+    // radio保存至localStorage
+    function saveAllRadioSelections() {
+      const radios = document.querySelectorAll('input[type="radio"]');
+      radios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (radio.checked) {
+            localStorage.setItem(`radio_${radio.name}`, radio.nextElementSibling?.textContent || radio.value);
+          }
+        });
+      });
+    }
+
+    function restoreAllRadioSelections() {
+      const radios = document.querySelectorAll('input[type="radio"]');
+      radios.forEach(radio => {
+        const savedValue = localStorage.getItem(`radio_${radio.name}`);
+        if (savedValue) {
+          const label = radio.closest('label');
+          const labelText = label?.querySelector('.label-text')?.textContent;
+          if (labelText === savedValue) {
+            radio.checked = true;
+            label.classList.add('selected');
+          }
+        }
+      });
+    }
+
+
+    // 选项取消选中
+    window.addEventListener('DOMContentLoaded', () => {
+      const radioGroups = {};
+
+      document.querySelectorAll('.option-group input[type="radio"]').forEach(radio => {
+        const name = radio.name;
+
+        if (!radioGroups[name]) {
+          radioGroups[name] = null;
+        }
+
+        radio.addEventListener('click', function () {
+          const current = radioGroups[name];
+
+          if (this === current) {
+            this.checked = false;
+            radioGroups[name] = null;
+            this.closest('.option-btn')?.classList.remove('selected');
+            localStorage.removeItem(`radio_${this.name}`);
+          } else {
+            document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+              r.closest('.option-btn')?.classList.remove('selected');
+            });
+
+            this.checked = true;
+            radioGroups[name] = this;
+            this.closest('.option-btn')?.classList.add('selected');
+
+            const label = this.closest('label');
+            const labelText = label?.querySelector('.label-text')?.textContent;
+            if (labelText) {
+              localStorage.setItem(`radio_${this.name}`, labelText);
+            }
+          }
+        });
+      });
+
+      restoreAllRadioSelections();
+    });
+
+    // 弹窗管理
+    function hideAllToasts() {
+      document.querySelectorAll('.toast').forEach(toast => {
+        toast.classList.remove('show');
+        toast.classList.add('hidden');
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      const isToast = e.target.closest('.toast');
+      const isMainButton = e.target.closest('.main-action');
+      if (!isToast && !isMainButton) {
+        hideAllToasts();
+      }
+    });
+
+    document.querySelector('.main-action.deepblue').addEventListener('click', function (e) {
+      e.stopPropagation();           
+      hideAllToasts();              
+
+      const toast = document.getElementById('confirm-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('show'), 10);
+    });
+
+    document.querySelector('.main-action.red').addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.checked = false;
+      });
+
+      hideAllToasts();
+
+      const toast = document.getElementById('clear-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('show'), 10);
+    });
+
+    document.querySelectorAll('.toast').forEach(toast => {
+      toast.addEventListener('click', hideAllToasts);
+    });
+
+  </script>
+</body>
+</html>

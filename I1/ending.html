@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>结束实验</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('assets/moon_bg.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: "微软雅黑", sans-serif;
+      color: white;
+    }
+
+    .transition-box {
+      background-color: rgba(0, 16, 48, 0.85);
+      font-size: 28px;
+      padding: 40px 60px;
+      border-radius: 8px;
+      border: 2px solid #3c5a9e;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    .survey-section {
+      margin-top: 30px;
+      background-color: rgba(0, 16, 48, 0.8);
+      padding: 20px 30px;
+      border-radius: 8px;
+      border: 1px solid #3c5a9e;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .survey-link {
+      font-size: 18px;
+      color: #aaccff;
+      text-decoration: underline;
+    }
+
+    .export-btn {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      background-color: #3c5a9e;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .export-btn:hover {
+      background-color: #547dd6;
+    }
+
+    .qrcode {
+      width: 120px;
+      height: 120px;
+      border: 2px solid white;
+      background-color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="transition-box">实验结束，感谢参与</div>
+
+  <div class="survey-section">
+    <div>
+      <div>您这次使用的是界面 A</div>
+      <div>请填写我们的问卷：</div>
+      <a href="https://ccnl0vfqtwrw.feishu.cn/share/base/form/shrcnfb6MhP1GPJv8bZZHJAzcEd" target="_blank" class="survey-link">点击前往问卷填写</a>
+    </div>
+    <img src="assets/qrcode.png" alt="问卷二维码" class="qrcode" />
+  </div>
+
+  <button onclick="downloadLog()" class="export-btn">导出行为日志</button>
+  <button onclick="clearUserLogs()" class="empty_logs">清空日志</button>
+
+  <script src="js/task-stage.js"></script>
+  <script src="js/logger.js"></script> 
+  
+  <script>
+    resetTask();
+
+    if (getCurrentTask() === '2') {
+      const container = document.querySelector('.container');
+      if (container) {
+        container.style.backgroundImage = "url('assets/moonnight_bg.png')";
+      }
+    }
+
+    function downloadLog() {
+      const log = JSON.stringify(JSON.parse(localStorage.getItem('userLogs') || '[]'), null, 2);
+      const blob = new Blob([log], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'username_surface1.json';
+      a.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    function clearUserLogs() {
+      localStorage.clear();
+      alert('日志已清空');
+    }
+    
+  </script>
+</body>
+</html>
